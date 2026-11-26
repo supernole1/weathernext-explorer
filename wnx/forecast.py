@@ -83,6 +83,27 @@ def daily(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+BLOCKS = {0: "overnight (midnight–6 AM)", 6: "morning (6 AM–noon)", 12: "afternoon (noon–6 PM)",
+          18: "evening (6 PM–midnight)"}
+
+
+def six_hourly(df: pd.DataFrame) -> pd.DataFrame:
+    """Per 6-hour block of local time: rain chance and amounts, the finest timing the model resolves.
+
+    Precipitation at hour t is the total for the hour ending at t, so 1-6 AM belongs to the midnight-6 AM block.
+    """
+    d = df.assign(start=(df["time"] - pd.Timedelta(hours=1)).dt.floor("6h"))
+    per_member = d.groupby(["start", "member"]).agg(rain=("precipitation", "sum"), hours=("time", "size"))
+    out = per_member.groupby("start").agg(
+        rain_chance=("rain", lambda s: (s >= RAIN_IN).mean() * 100),
+        rain_median=("rain", "median"), rain_hi=("rain", lambda s: s.quantile(0.9)), hours=("hours", "max"))
+    out = out.reset_index()
+    # Keep the current block if a few hours remain; drop a truncated last block.
+    out = out[(out["hours"] >= 6) | ((out.index == 0) & (out["hours"] >= 3))].reset_index(drop=True)
+    out["block"] = out["start"].dt.hour.map(BLOCKS)
+    return out
+
+
 def sky(clouds: float, rain_chance: float) -> str:
     if rain_chance >= 60:
         return "Rain likely"

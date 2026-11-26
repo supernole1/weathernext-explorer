@@ -56,6 +56,21 @@ def rain_chart(days: pd.DataFrame) -> go.Figure:
     return fig
 
 
+def block_rain_chart(blocks: pd.DataFrame) -> go.Figure:
+    """Chance of rain in each 6-hour block (overnight, morning, afternoon, evening) for the next 7 days."""
+    labels = [f"{day_label(s)}, {b}" for s, b in zip(blocks["start"], blocks["block"])]
+    fig = go.Figure(go.Bar(
+        x=blocks["start"] + pd.Timedelta(hours=3), y=blocks["rain_chance"], width=6 * 3600 * 1000 * 0.8,
+        marker=dict(color=BLUE, cornerradius=3),
+        customdata=list(zip(labels, blocks["rain_median"].round(2), blocks["rain_hi"].round(2))),
+        hovertemplate="%{customdata[0]}<br>%{y:.0f}% of forecasts bring rain<br>typical %{customdata[1]:.2f}\", "
+                      "up to %{customdata[2]:.2f}\"<extra></extra>"))
+    plots._style(fig, "Chance of rain every 6 hours, next 7 days (overnight, morning, afternoon, evening)").update_layout(
+        height=300, yaxis=dict(title="Chance of rain (%)", range=[0, 100]))
+    fig.update_xaxes(tickformat="%a %-d", dtick=24 * 3600 * 1000, ticklabelmode="period")
+    return fig
+
+
 def day_cards(days: pd.DataFrame) -> str:
     cards = []
     for i, d in days.head(7).iterrows():
@@ -95,7 +110,9 @@ EXPLAINER = """
 different versions every 6 hours. The big numbers are the <b>median</b> (the middle of the 64), and the smaller
 ranges cover the middle 80% of them, so 1 in 10 forecasts is warmer and 1 in 10 is cooler than the range.</li>
 <li><b>Chance of rain</b> is the share of the 64 forecasts that bring at least 0.01" that day. "Up to" amounts
-are what the wettest 10% of forecasts show.</li>
+are what the wettest 10% of forecasts show. The 6-hour chart works the same way for each overnight, morning,
+afternoon and evening block. That is as fine as the timing gets: the model produces rain totals every 6 hours, so it
+can't say which hour within a block the rain falls.</li>
 <li><b>Resolution:</b> about 25 km (15 miles), with model steps every 6 hours that are smoothed to hourly.
 Very local effects like sea breezes and single thunderstorms aren't resolved, and the daily high can run a
 degree or two low because the model only samples every 6 hours.</li>
@@ -127,6 +144,7 @@ def main() -> None:
         day_cards(days),
         band_chart(forecast.hourly_bands(week, "temperature_2m"), "Temperature, next 7 days", "°F", "°F"),
         rain_chart(days),
+        block_rain_chart(forecast.six_hourly(week)),
         band_chart(forecast.hourly_bands(week, "wind_speed_10m"), "Sustained wind, next 7 days", " mph", "mph"),
         outlook_table(days),
         EXPLAINER,
