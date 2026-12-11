@@ -64,7 +64,9 @@ during the install.
    ```
 2. Start the viewer:
    - **Windows:** double-click **`storm_report.bat`**
-   - **Mac/Linux:** in a terminal, run `sh storm_viewer.sh` from the project folder
+   - **Mac/Linux:** in a terminal, run `./storm_viewer.sh` (or `sh storm_viewer.sh`) from the project folder.
+     On Debian/Ubuntu, if setup says it can't create the environment, install venv support first:
+     `sudo apt install python3-venv`
 
    The first run sets everything up automatically, which takes about a minute.
 3. It lists the active storms. Type a storm ID (e.g. `AL092026`) and the report opens in your browser.
@@ -118,7 +120,8 @@ terms. No forecast data is stored in this repository. NOAA data is public domain
 
 ## Command-line scripts
 
-The viewer wraps these scripts, which you can also run directly. On Windows, use `run.bat` in place of `python`.
+The viewer wraps these scripts, which you can also run directly. On Windows, use `run.bat` in place of `python`;
+on Mac/Linux, use `.venv/bin/python` (e.g. `.venv/bin/python scripts/active_storms.py`).
 They write HTML to `outputs/` and cache downloads in `data/`.
 
 ```

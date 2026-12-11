@@ -1,7 +1,8 @@
 """Storm viewer: serves the reports on http://127.0.0.1 and powers each page's Refresh button.
 
-Started by storm_report.bat. Lists active storms, asks which one to show, builds its report and
-opens it in your browser. Keep the window open while you use the Refresh button; close it to stop.
+Started by storm_report.bat (Windows) or storm_viewer.sh (Mac/Linux). Lists active storms, asks which
+one to show, builds its report and opens it in your browser. Keep the window open while you use the
+Refresh button; close it to stop.
 """
 
 from __future__ import annotations

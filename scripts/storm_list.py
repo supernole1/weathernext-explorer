@@ -26,7 +26,7 @@ OPEN_JS = """
     b.onclick = async function () {
       const id = b.dataset.storm, name = b.dataset.name, page = id + "_report.html";
       if (!location.protocol.startsWith("http")) {
-        st.textContent = "Open this list from storm_report.bat (option L) to build reports.";
+        st.textContent = "Open this list from the storm viewer (storm_report.bat on Windows, storm_viewer.sh on Mac/Linux), option L, to build reports.";
         return;
       }
       document.querySelectorAll("button[data-storm]").forEach(x => x.disabled = true);
@@ -37,7 +37,7 @@ OPEN_JS = """
         if (j.ok) { location.href = page; return; }
         st.textContent = name + ": " + j.error;
       } catch (e) {
-        st.textContent = "The viewer isn't running. Start storm_report.bat and choose L.";
+        st.textContent = "The storm viewer isn't running. Start it (storm_report.bat on Windows, storm_viewer.sh on Mac/Linux) and choose L.";
       }
       document.querySelectorAll("button[data-storm]").forEach(x => x.disabled = false);
     };

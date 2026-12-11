@@ -136,7 +136,7 @@ TOOLBAR = """
   if (!refreshable) { btn.style.display = "none"; return; }
   if (!live) {
     btn.disabled = true; btn.style.opacity = 0.5; btn.style.cursor = "default";
-    st.textContent += ". Open this report from storm_report.bat to turn on Refresh.";
+    st.textContent += ". Open this report from the storm viewer (storm_report.bat on Windows, storm_viewer.sh on Mac/Linux) to turn on Refresh.";
     return;
   }
   btn.onclick = async function () {
@@ -148,7 +148,7 @@ TOOLBAR = """
       if (j.ok) { location.reload(); return; }
       st.textContent = "Refresh failed: " + j.error;
     } catch (e) {
-      st.textContent = "The refresh helper isn't running. Start storm_report.bat and open the report from there.";
+      st.textContent = "The refresh helper isn't running. Start the storm viewer (storm_report.bat on Windows, storm_viewer.sh on Mac/Linux) and open the report from there.";
     }
     btn.disabled = false;
   };
