@@ -293,6 +293,12 @@ week will be wet. A wet winter can still have dry spells, and a mild winter can 
     details("El Niño, La Niña, and your winter on the Gulf Coast", """
 <p><b>El Niño</b> is a warming of the tropical Pacific Ocean every few years; <b>La Niña</b> is the opposite,
 cooling. They shift where the jet stream runs, which steers storms across North America.</p>
+<p><b>Which part of the Pacific?</b> Not the whole tropics (23.5°N to 23.5°S), but a narrow strip along the
+equator, from about the International Date Line east toward Ecuador and Peru. NOAA tracks one box there, the
+<b>Niño 3.4 region</b> (5°N–5°S, 120°W–170°W, south of Hawaii). When its three-month average sea-surface
+temperature runs at least 0.5°C above normal, that's El Niño; at least 0.5°C below, La Niña. The warm water feeds
+huge clusters of thunderstorms near the equator, and those bend the jet streams far away, including over the Gulf
+Coast.</p>
 <ul>
 <li><b>El Niño winters</b> push the southern (subtropical) jet stream across the Gulf Coast. That means more storm
 systems, more rain, more clouds, and daytime highs that often run cooler than usual. Severe weather, including
