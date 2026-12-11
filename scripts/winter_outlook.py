@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -298,7 +299,7 @@ equator, from about the International Date Line east toward Ecuador and Peru. NO
 <b>Niño 3.4 region</b> (5°N–5°S, 120°W–170°W, south of Hawaii). When its three-month average sea-surface
 temperature runs at least 0.5°C above normal, that's El Niño; at least 0.5°C below, La Niña. The warm water feeds
 huge clusters of thunderstorms near the equator, and those bend the jet streams far away, including over the Gulf
-Coast.</p>
+Coast. <a href="el_nino_explainer.html" target="_blank">Watch the animated explainer</a>.</p>
 <ul>
 <li><b>El Niño winters</b> push the southern (subtropical) jet stream across the Gulf Coast. That means more storm
 systems, more rain, more clouds, and daytime highs that often run cooler than usual. Severe weather, including
@@ -311,6 +312,29 @@ were notably wet across the region.</li>
 <li>El Niño also tends to <b>suppress Atlantic hurricanes</b>, because it strengthens the upper-level winds that
 tear developing storms apart. That matters most from August to October.</li>
 </ul>"""),
+    details("What does \"subtropical\" mean?", """
+<p>The <b>subtropics</b> are the band just poleward of the tropics, from about 23.5° to 35–40° latitude in both
+hemispheres. The Gulf Coast, near 30°N, sits well inside it. Forecasters use the word in four main ways:</p>
+<ul>
+<li><b>Climate.</b> The Gulf Coast has a <i>humid subtropical</i> climate: hot, muggy summers, mild winters and rain
+all year. Freezes happen but don't last long, unlike in the true tropics, which never really have a winter.</li>
+<li><b>The subtropical high.</b> A belt of high pressure sits near 30° latitude, where air that rose at the equator
+sinks back down. Our local piece of it is the <b>Bermuda High</b>. In summer it pumps humid Gulf air north, which
+feeds the afternoon thunderstorms. Its position also steers hurricanes into the Gulf or out to sea.</li>
+<li><b>The subtropical jet stream.</b> This is a second, weaker jet that blows west to east across Mexico and the
+Gulf, separate from the polar jet that brings cold fronts. El Niño strengthens it and moves it over the Gulf Coast,
+which is why El Niño winters here run wetter and stormier.</li>
+<li><b>Subtropical storms.</b> This is a hurricane-center term for a hybrid storm. It runs partly on warm ocean water,
+like a tropical storm, and partly on the clash of warm and cold air, like a winter storm. Its strongest winds are
+usually spread far from the center, and it often has no tight core. The National Hurricane Center names them from the
+same list as tropical storms ("Subtropical Storm Alberto").</li>
+</ul>
+<p>The related storm terms describe what <i>powers</i> a storm, not how strong it is. <b>Tropical</b> storms run on
+warm ocean water. <b>Extratropical</b> storms ("extra" means <i>outside</i>) are ordinary storms that run on the
+contrast between warm and cold air, like the lows behind winter cold fronts. A hurricane that moves north and loses
+its warm core "goes extratropical." <b>Post-tropical</b> is the hurricane center's catch-all for a former tropical
+storm that no longer counts as tropical. There's no "super-tropical." Strength labels like "super typhoon" are a
+different thing.</p>"""),
     details("How to read NOAA's outlook", """
 <p>NOAA's Climate Prediction Center draws three kinds of areas on its maps:</p>
 <ul>
@@ -390,6 +414,8 @@ def main() -> None:
         print(f"  Polar vortex: unavailable ({e})")
         figs.append(f"<h3>Polar vortex watch</h3><p>The vortex forecast couldn't be downloaded this time ({e}).</p>")
     figs.append(update_schedule(enso))
+    # The animated El Niño explainer lives in docs/; copy it beside the page so the link works.
+    shutil.copy(ROOT / "docs" / "el_nino_explainer.html", ROOT / "outputs" / "el_nino_explainer.html")
     out = plots.write_report(
         figs, ROOT / "outputs" / f"winter_{loc['zip']}.html", f"Winter outlook for {loc['place']} ({loc['zip']})",
         notes="NOAA Climate Prediction Center outlooks and El Niño status, plus the 51-member ECMWF seasonal "
